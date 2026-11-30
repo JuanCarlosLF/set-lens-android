@@ -8,6 +8,7 @@
     <!-- Spacing -->
     <dimen name="gap_xs">4dp</dimen>
     <dimen name="gap_s">8dp</dimen>
+    <dimen name="gap_xxs">2dp</dimen>
     <dimen name="gap_m">12dp</dimen>
 
     <!-- Component Size -->
@@ -30,4 +31,6 @@
     <dimen name="back_button_min_width">48dp</dimen>
     <dimen name="back_button_min_height">48dp</dimen>
     <dimen name="icon_size_medium">24dp</dimen>
+    <dimen name="recording_primary_button_size">64dp</dimen>
+    <dimen name="recording_accessory_slot_min_height">56dp</dimen>
 </resources>
