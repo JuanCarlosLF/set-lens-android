@@ -18,4 +18,13 @@
     <!-- Recording -->
     <string name="back_description">Volver</string>
     <string name="recording_preview_placeholder">Vista previa de grabación</string>
+    <string name="recording_camera_description">Cambiar cámara</string>
+    <string name="recording_zoom_description">Ajustar zoom</string>
+    <string name="recording_settings_description">Ajustes de grabación</string>
+    <string name="recording_start_description">Iniciar grabación</string>
+    <string name="recording_cancel">Cancelar</string>
+    <string name="recording_now">Grabar ahora</string>
+    <string name="recording_active_time">Grabando %1$02d:%2$02d</string>
+    <string name="recording_elapsed_time">%1$02d:%2$02d</string>
+    <string name="recording_stop">Detener</string>
 </resources>
