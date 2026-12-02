@@ -25,6 +25,8 @@ fun RecordingScreen(
     onCameraClick: () -> Unit = {},
     onZoomClick: () -> Unit = {},
     onGeneralSettingsClick: () -> Unit = {},
+    onCountdownSecondsSelected: (Int?) -> Unit = {},
+    onCountdownSettingsClick: () -> Unit = {},
 ) {
     RecordingScreenContent(
         modifier = modifier,
@@ -37,6 +39,8 @@ fun RecordingScreen(
         onCameraClick = onCameraClick,
         onZoomClick = onZoomClick,
         onGeneralSettingsClick = onGeneralSettingsClick,
+        onCountdownSecondsSelected = onCountdownSecondsSelected,
+        onCountdownSettingsClick = onCountdownSettingsClick,
     )
 }
 
@@ -53,6 +57,8 @@ fun RecordingScreenContent(
     onZoomClick: () -> Unit = {},
     onGeneralSettingsClick: () -> Unit = {},
     preview: @Composable (Modifier) -> Unit = { RecordingPreviewPlaceholder(it) },
+    onCountdownSecondsSelected: (Int?) -> Unit = {},
+    onCountdownSettingsClick: () -> Unit = {},
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         preview(Modifier.fillMaxSize())
@@ -80,6 +86,9 @@ fun RecordingScreenContent(
             onCameraClick = onCameraClick,
             onZoomClick = onZoomClick,
             onGeneralSettingsClick = onGeneralSettingsClick,
+            countdownSeconds = uiState.countdownSeconds,
+            onCountdownSecondsSelected = onCountdownSecondsSelected,
+            onCountdownSettingsClick = onCountdownSettingsClick,
         )
     }
 }

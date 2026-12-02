@@ -8,4 +8,5 @@ sealed interface RecordingPhase {
 
 data class RecordingUiState(
     val phase: RecordingPhase = RecordingPhase.Idle,
+    val countdownSeconds: Int? = 3,
 )

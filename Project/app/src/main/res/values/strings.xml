@@ -27,4 +27,18 @@
     <string name="recording_active_time">Grabando %1$02d:%2$02d</string>
     <string name="recording_elapsed_time">%1$02d:%2$02d</string>
     <string name="recording_stop">Detener</string>
+    <string name="recording_countdown_disabled">Sin cuenta atrás</string>
+    <string name="recording_countdown_selector_description">Seleccionar cuenta atrás</string>
+    <string name="recording_countdown_settings_description">Ajustes globales de cuenta atrás</string>
+    <string name="recording_countdown_title">Cuenta atrás</string>
+    <string name="recording_countdown_enabled_description">Activar cuenta atrás</string>
+    <string name="recording_countdown_decrease">Reducir cuenta atrás</string>
+    <string name="recording_countdown_increase">Aumentar cuenta atrás</string>
+    <string name="recording_countdown_endpoint">%1$d s</string>
+    <string name="recording_countdown_expanded">Expandido</string>
+    <string name="recording_countdown_collapsed">Contraído</string>
+    <plurals name="recording_countdown_seconds">
+        <item quantity="one">%d segundo</item>
+        <item quantity="other">%d segundos</item>
+    </plurals>
 </resources>
