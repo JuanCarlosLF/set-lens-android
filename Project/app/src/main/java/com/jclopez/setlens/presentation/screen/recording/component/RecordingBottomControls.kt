@@ -1,5 +1,6 @@
 package com.jclopez.setlens.presentation.screen.recording.component
 
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -26,6 +27,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -54,6 +56,9 @@ fun RecordingBottomControls(
     onZoomClick: () -> Unit,
     onGeneralSettingsClick: () -> Unit,
     modifier: Modifier = Modifier,
+    countdownSeconds: Int? = 3,
+    onCountdownSecondsSelected: (Int?) -> Unit = {},
+    onCountdownSettingsClick: () -> Unit = {},
 ) {
     Column(
         modifier = modifier.fillMaxWidth(),
@@ -71,7 +76,11 @@ fun RecordingBottomControls(
             contentAlignment = Alignment.Center,
         ) {
             when (phase) {
-                RecordingPhase.Idle -> Unit
+                RecordingPhase.Idle -> RecordingTimerSelector(
+                    selectedSeconds = countdownSeconds,
+                    onSecondsSelected = onCountdownSecondsSelected,
+                    onSettingsClick = onCountdownSettingsClick,
+                )
                 is RecordingPhase.Countdown -> Row(
                     horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.gap_s)),
                 ) {
@@ -133,7 +142,11 @@ private fun RecordingElapsedTime(
             horizontalArrangement = Arrangement.spacedBy(dimensionResource(R.dimen.gap_s)),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Default.FiberManualRecord, contentDescription = null)
+            Icon(
+                Icons.Default.FiberManualRecord,
+                contentDescription = null,
+                modifier = Modifier.size(ButtonDefaults.IconSize),
+            )
             Text(
                 text = stringResource(R.string.recording_elapsed_time, minutes, seconds),
                 style = MaterialTheme.typography.titleMedium,
@@ -155,7 +168,10 @@ private fun RecordingControlArea(
     val isIdle = phase is RecordingPhase.Idle
     val isRecording = phase is RecordingPhase.Recording
     val isStopLike = phase !is RecordingPhase.Idle
-    val sideAlpha = if (isIdle) 1f else 0f
+    val sideAlpha by animateFloatAsState(
+        targetValue = if (isIdle) 1f else 0f,
+        label = "recording side controls alpha",
+    )
     Box(
         modifier = Modifier
             .fillMaxWidth()
